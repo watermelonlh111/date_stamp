@@ -72,6 +72,9 @@ for file in "${files[@]}"; do
   MIN_DIM=$(( WIDTH < HEIGHT ? WIDTH : HEIGHT ))
   POINTSIZE=$(awk -v m=$MIN_DIM 'BEGIN{printf "%d", m*0.04}')
   echo "  -> Using font size: $POINTSIZE"
+  
+  # Calculate safe margin (5% of shorter side)
+  SAFE_MARGIN=$(awk -v m=$MIN_DIM 'BEGIN{printf "%d", m*0.05}')
 
   if [ "$CROP_NEEDED" = true ]; then
     echo "  -> Aspect close to 2:3. Crop to ${TARGET_W}x${TARGET_H} and add stamp."
@@ -83,7 +86,7 @@ for file in "${files[@]}"; do
       -fill "rgba(190,80,50,0.65)" \
       -gravity SouthEast \
       -pointsize $POINTSIZE \
-      -annotate +100+100 "$DATE" \
+      -annotate +${SAFE_MARGIN}+${SAFE_MARGIN} "$DATE" \
       +swap -background none -layers merge +repage \
       "$OUTDIR/$file"
 
@@ -99,7 +102,7 @@ for file in "${files[@]}"; do
       -fill "rgba(190,80,50,0.65)" \
       -gravity SouthEast \
       -pointsize $POINTSIZE \
-      -annotate +100+100 "$DATE" \
+      -annotate +${SAFE_MARGIN}+${SAFE_MARGIN} "$DATE" \
       +swap -background none -layers merge +repage \
       -background white -gravity center \
       -extent $(awk -v w=$WIDTH -v h=$HEIGHT 'BEGIN{ if(w/h>1.5) {printf "%d", w} else {printf "%d", int(w/ (w/h*2/3))} }')x$(awk -v w=$WIDTH -v h=$HEIGHT 'BEGIN{ if(w/h>1.5) {printf "%d", int(h*1.5*(h/w))} else {printf "%d", h} }') \

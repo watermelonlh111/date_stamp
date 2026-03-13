@@ -88,6 +88,7 @@ for file in "${files[@]}"; do
       -pointsize $POINTSIZE \
       -annotate +${SAFE_MARGIN}+${SAFE_MARGIN} "$DATE" \
       +swap -background none -layers merge +repage \
+      -quality 95 \
       "$OUTDIR/$file"
 
     echo "  -> Saved to $OUTDIR/$file"
@@ -106,6 +107,7 @@ for file in "${files[@]}"; do
       +swap -background none -layers merge +repage \
       -background white -gravity center \
       -extent $(awk -v w=$WIDTH -v h=$HEIGHT 'BEGIN{ if(w/h>1.5) {printf "%d", w} else {printf "%d", int(w/ (w/h*2/3))} }')x$(awk -v w=$WIDTH -v h=$HEIGHT 'BEGIN{ if(w/h>1.5) {printf "%d", int(h*1.5*(h/w))} else {printf "%d", h} }') \
+      -quality 95 \
       "$OUTDIR/$file"
 
     echo "  -> Saved to $OUTDIR/$file"
